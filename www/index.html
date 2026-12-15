@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaSpeed | Network Analyzer</title>
+<meta name="theme-color" content="#10172e">
+<title>NovaSpeed 3.0</title>
 
 <style>
 * {
@@ -13,625 +14,652 @@
     box-sizing: border-box;
 }
 
-:root {
-    --glass: rgba(255,255,255,.075);
-    --border: rgba(255,255,255,.15);
-    --blue: #69caff;
-    --purple: #a58aff;
-}
-
 body {
     min-height: 100vh;
-    background:
-      radial-gradient(circle at 15% 15%, #233b70 0%, transparent 38%),
-      radial-gradient(circle at 85% 80%, #40235d 0%, transparent 38%),
-      #080c18;
+    padding: 25px 18px;
+    font-family: Arial, sans-serif;
     color: white;
-    font-family: Inter, Arial, sans-serif;
-    padding: 24px;
-    overflow-x: hidden;
-}
-
-.orb {
-    position: fixed;
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    filter: blur(85px);
-    opacity: .35;
-    pointer-events: none;
-    animation: float 9s ease-in-out infinite alternate;
-}
-
-.orb.one {
-    background: #238cff;
-    top: 5%;
-    left: -100px;
-}
-
-.orb.two {
-    background: #a044ff;
-    bottom: 0;
-    right: -100px;
-    animation-delay: -4s;
-}
-
-@keyframes float {
-    to { transform: translate(80px, 60px) scale(1.3); }
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-    position: relative;
-    z-index: 1;
+    background:
+        radial-gradient(circle at 10% 10%, #244e88, transparent 40%),
+        radial-gradient(circle at 90% 90%, #39165e, transparent 40%),
+        #10172e;
 }
 
 header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin: 15px 0 35px;
+    align-items: center;
+    margin-bottom: 65px;
+    gap: 10px;
 }
 
 .logo {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
 }
 
 .logo span {
-    color: var(--blue);
+    color: #70cfff;
 }
 
 .status {
-    font-size: 12px;
-    color: #9dffca;
-    background: rgba(50,255,150,.09);
-    border: 1px solid rgba(50,255,150,.2);
-    padding: 9px 14px;
+    padding: 12px 14px;
+    border: 1px solid #3d697d;
     border-radius: 30px;
-}
-
-h1 {
-    text-align: center;
-    font-size: clamp(27px, 6vw, 42px);
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #aab5ca;
-    font-size: 14px;
-    margin-bottom: 35px;
-}
-
-.panel {
-    background: var(--glass);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border-radius: 25px;
-    padding: 25px;
-    box-shadow: 0 20px 70px rgba(0,0,0,.3);
-}
-
-.gauge-area {
-    display: flex;
-    justify-content: center;
-    padding: 20px 0 30px;
-}
-
-.gauge {
-    width: 235px;
-    height: 235px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    position: relative;
-    background: conic-gradient(
-      from 220deg,
-      #69caff 0deg,
-      #a58aff 240deg,
-      rgba(255,255,255,.08) 240deg 360deg
-    );
-    box-shadow: 0 0 45px rgba(80,170,255,.12);
-}
-
-.gauge::before {
-    content: "";
-    position: absolute;
-    inset: 9px;
-    background: #10172b;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.12);
-}
-
-.gauge-content {
-    position: relative;
-    text-align: center;
-}
-
-.gauge-value {
-    font-size: 48px;
-    font-weight: 800;
-    letter-spacing: -2px;
-}
-
-.gauge-unit {
-    color: #a9b8d0;
-    font-size: 13px;
-}
-
-.gauge-label {
-    color: var(--blue);
+    background: #15394388;
+    color: #8dffcf;
     font-size: 11px;
-    margin-top: 9px;
-    letter-spacing: 2px;
 }
 
-button {
-    display: block;
-    margin: auto;
-    border: 0;
-    padding: 16px 45px;
-    border-radius: 40px;
-    color: #08101e;
-    background: linear-gradient(120deg,#69caff,#a58aff);
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .25s;
-    box-shadow: 0 5px 30px rgba(90,160,255,.25);
-}
-
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 35px rgba(90,160,255,.45);
-}
-
-button:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.metrics {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 12px;
-    margin-top: 28px;
-}
-
-.metric {
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 17px;
-    padding: 17px 10px;
+.heading {
     text-align: center;
-    transition: .3s;
+    margin-bottom: 45px;
 }
 
-.metric:hover {
-    background: rgba(255,255,255,.09);
-    transform: translateY(-4px);
-}
-
-.metric-icon {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.metric-name {
-    font-size: 11px;
-    color: #9daac0;
-    margin-bottom: 8px;
-}
-
-.metric-value {
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.metric-unit {
-    font-size: 10px;
-    color: #a5b3ca;
-}
-
-.section-title {
-    font-size: 14px;
+.heading h1 {
+    font-size: clamp(27px, 7vw, 42px);
     margin-bottom: 18px;
 }
 
-.progress-row {
+.heading p {
+    color: #aabbd4;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px 20px;
+    border-radius: 35px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 20px 60px #0005;
+    backdrop-filter: blur(20px);
+}
+
+.gauge-wrap {
     display: flex;
-    justify-content: space-between;
-    color: #aab5ca;
+    justify-content: center;
+    margin: 30px 0 40px;
+}
+
+.gauge {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        from 220deg,
+        #60d8ff,
+        #9878ff,
+        #ffffff18 75%
+    );
+    filter: drop-shadow(0 0 15px #718bff55);
+    transition: background .5s, filter .5s;
+}
+
+.gauge-inner {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #10172e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: inset 0 0 25px #ffffff08;
+}
+
+#speed {
+    font-size: 48px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.unit {
+    font-size: 17px;
+    color: #aabbd4;
+    margin-top: 5px;
+}
+
+#phase {
+    margin-top: 17px;
     font-size: 12px;
-    margin: 15px 0 8px;
+    color: #70d9ff;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.run-btn {
+    display: block;
+    width: 85%;
+    margin: auto;
+    padding: 20px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(100deg, #63caff, #a77bff);
+    color: #081329;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #6a8cff40;
+}
+
+.run-btn:disabled {
+    opacity: .6;
+    cursor: wait;
 }
 
 .progress {
-    width: 100%;
     height: 6px;
-    background: rgba(255,255,255,.08);
+    background: #ffffff18;
     border-radius: 20px;
+    margin: 25px 5px;
     overflow: hidden;
 }
 
-.progress-fill {
+#progressBar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg,#69caff,#a58aff);
-    border-radius: 20px;
+    background: linear-gradient(90deg, #63caff, #ad7bff);
     transition: width .3s;
 }
 
-.pong {
-    width: 9px;
-    height: 9px;
-    background: #65ffc0;
-    border-radius: 50%;
-    display: inline-block;
-    box-shadow: 0 0 12px #65ffc0;
-    animation: pulse 1s infinite;
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 35px;
 }
 
-@keyframes pulse {
-    50% { opacity: .3; transform: scale(.7); }
+.result {
+    min-height: 165px;
+    padding: 23px 10px;
+    border-radius: 28px;
+    text-align: center;
+    background: #ffffff0c;
+    border: 1px solid #ffffff12;
 }
 
-.log {
-    margin-top: 20px;
+.symbol {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.name {
+    font-size: 15px;
+    color: #aabbd4;
+    margin-bottom: 15px;
+}
+
+.value {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.result small {
+    display: block;
+    color: #aabbd4;
+    margin-top: 5px;
+}
+
+.average-note {
+    text-align: center;
+    color: #aabbd4;
     font-size: 12px;
-    color: #aab5ca;
-    line-height: 2;
-    min-height: 65px;
+    margin-top: 20px;
+}
+
+#error {
+    color: #ff9aab;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
 }
 
 footer {
     text-align: center;
-    color: #69758c;
-    font-size: 11px;
-    padding: 25px 0;
+    margin: 40px auto 20px;
+    max-width: 650px;
+    padding: 20px 5px;
+    color: #aabbd4;
+    font-size: 13px;
 }
 
-@media(max-width:600px) {
-    body { padding: 15px; }
-    .panel { padding: 18px 13px; }
-    .metrics { grid-template-columns: repeat(2,1fr); }
-    .gauge { width: 210px; height: 210px; }
-    .metric-value { font-size: 19px; }
+footer strong {
+    display: block;
+    margin-top: 9px;
+    color: #78cfff;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 380px) {
+    .gauge {
+        width: 225px;
+        height: 225px;
+    }
+
+    .gauge-inner {
+        width: 195px;
+        height: 195px;
+    }
+
+    .result .value {
+        font-size: 25px;
+    }
+
+    .run-btn {
+        width: 95%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="orb one"></div>
-<div class="orb two"></div>
-
-<div class="container">
-
 <header>
     <div class="logo">NOVA<span>SPEED.</span></div>
-    <div class="status" id="status">
-        <span class="pong"></span> READY
-    </div>
+    <div class="status" id="status">● READY</div>
 </header>
 
-<h1>Network Performance</h1>
-<p class="subtitle">
-    Advanced internet speed & latency analyzer
-</p>
+<section class="heading">
+    <h1>Network Performance</h1>
+    <p>Advanced internet speed &amp; latency analyzer</p>
+</section>
 
-<div class="panel">
+<main class="container">
 
-    <div class="gauge-area">
+    <div class="gauge-wrap">
         <div class="gauge" id="gauge">
-            <div class="gauge-content">
-                <div class="gauge-value" id="mainValue">0</div>
-                <div class="gauge-unit" id="mainUnit">Mbps</div>
-                <div class="gauge-label" id="mainLabel">DOWNLOAD</div>
+            <div class="gauge-inner">
+                <div id="speed">0.00</div>
+                <div class="unit">Mbps</div>
+                <div id="phase">AVERAGE SPEED</div>
             </div>
         </div>
     </div>
 
-    <button id="startBtn" onclick="startTest()">
+    <button class="run-btn" id="runBtn" onclick="runTest()">
         START SPEED TEST
     </button>
 
-    <div class="metrics">
-
-        <div class="metric">
-            <div class="metric-icon">⚡</div>
-            <div class="metric-name">PING</div>
-            <div class="metric-value" id="ping">--</div>
-            <div class="metric-unit">milliseconds</div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">↔</div>
-            <div class="metric-name">JITTER</div>
-            <div class="metric-value" id="jitter">--</div>
-            <div class="metric-unit">milliseconds</div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">↓</div>
-            <div class="metric-name">DOWNLOAD</div>
-            <div class="metric-value" id="download">--</div>
-            <div class="metric-unit">Mbps</div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-icon">↑</div>
-            <div class="metric-name">UPLOAD</div>
-            <div class="metric-value" id="upload">--</div>
-            <div class="metric-unit">Mbps</div>
-        </div>
-
-    </div>
-</div>
-
-<br>
-
-<div class="panel">
-    <div class="section-title">TEST PROGRESS</div>
-
-    <div class="progress-row">
-        <span>Ping / Pong</span>
-        <span id="pingStatus">Waiting</span>
-    </div>
     <div class="progress">
-        <div class="progress-fill" id="pingBar"></div>
+        <div id="progressBar"></div>
     </div>
 
-    <div class="progress-row">
-        <span>Download</span>
-        <span id="downStatus">Waiting</span>
-    </div>
-    <div class="progress">
-        <div class="progress-fill" id="downBar"></div>
+    <section class="results">
+
+        <div class="result">
+            <div class="symbol">⚡</div>
+            <div class="name">PING</div>
+            <div class="value" id="ping">--</div>
+            <small>milliseconds</small>
+        </div>
+
+        <div class="result">
+            <div class="symbol">↔</div>
+            <div class="name">JITTER</div>
+            <div class="value" id="jitter">--</div>
+            <small>milliseconds</small>
+        </div>
+
+        <div class="result">
+            <div class="symbol">↓</div>
+            <div class="name">DOWNLOAD</div>
+            <div class="value" id="download">--</div>
+            <small>Mbps</small>
+        </div>
+
+        <div class="result">
+            <div class="symbol">↑</div>
+            <div class="name">UPLOAD</div>
+            <div class="value" id="upload">--</div>
+            <small>Mbps</small>
+        </div>
+
+    </section>
+
+    <div class="average-note">
+        Average = (Download + Upload) ÷ 2
     </div>
 
-    <div class="progress-row">
-        <span>Upload</span>
-        <span id="upStatus">Waiting</span>
-    </div>
-    <div class="progress">
-        <div class="progress-fill" id="upBar"></div>
-    </div>
+    <div id="error"></div>
 
-    <div class="log" id="log">
-        System initialized.<br>
-        Ready to analyze your connection.
-    </div>
-</div>
+</main>
 
 <footer>
-    NOVASPEED NETWORK ANALYZER · LIQUID GLASS UI
+    NOVASPEED NETWORK ANALYZER
+    <strong>Designed by MALANCY ZARADA.</strong>
+    <p style="margin-top:12px">
+        © 2026 NovaSpeed. All rights reserved.
+    </p>
 </footer>
 
-</div>
-
 <script>
-const endpoint = "https://speed.cloudflare.com";
 
-let controller = null;
-let running = false;
+const SERVER = "https://speed.cloudflare.com";
 
 const $ = id => document.getElementById(id);
 
-function log(message) {
-    $("log").innerHTML += message + "<br>";
-    $("log").scrollTop = $("log").scrollHeight;
+let downloadRate = null;
+let uploadRate = null;
+
+function updateStatus(message) {
+    $("status").textContent = "● " + message;
 }
 
-function progress(name, value, status) {
-    $(name + "Bar").style.width = value + "%";
-    $(name + "Status").textContent = status;
+function progress(value) {
+    $("progressBar").style.width = value + "%";
 }
 
-function displayMain(value, unit, label) {
-    $("mainValue").textContent = value;
-    $("mainUnit").textContent = unit;
-    $("mainLabel").textContent = label;
+function setPhase(name) {
+    $("phase").textContent = name;
 }
 
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+function setSpeed(value) {
+
+    if (value === null || !Number.isFinite(value)) {
+        $("speed").textContent = "0.00";
+        return;
+    }
+
+    $("speed").textContent = value.toFixed(2);
+
+    let color;
+
+    if (value < 5) {
+        color = "#55caff";
+    } else if (value < 20) {
+        color = "#a77bff";
+    } else {
+        color = "#54f5a5";
+    }
+
+    const percentage = Math.min(value / 100, 1);
+    const angle = percentage * 270;
+
+    $("gauge").style.background =
+        `conic-gradient(
+            from 220deg,
+            ${color} 0deg,
+            #a77bff ${angle}deg,
+            #ffffff18 ${angle}deg 360deg
+        )`;
+
+    $("gauge").style.filter =
+        `drop-shadow(0 0 18px ${color}66)`;
 }
 
-async function measurePing(signal) {
-    const times = [];
+function showAverageSpeed() {
 
-    for (let i = 0; i < 8; i++) {
-        if (signal.aborted) throw new Error("Stopped");
+    if (downloadRate === null || uploadRate === null) {
+        return;
+    }
+
+    const average = (downloadRate + uploadRate) / 2;
+
+    setSpeed(average);
+    setPhase("AVERAGE SPEED");
+}
+
+async function request(url, options = {}, timeout = 25000) {
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(
+        () => controller.abort(),
+        timeout
+    );
+
+    try {
+
+        return await fetch(url, {
+            ...options,
+            signal: controller.signal,
+            cache: "no-store"
+        });
+
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function speedMbps(bytes, milliseconds) {
+    return (bytes * 8) /
+        (milliseconds / 1000) / 1000000;
+}
+
+async function measurePing() {
+
+    const samples = [];
+
+    for (let i = 0; i < 6; i++) {
 
         const start = performance.now();
 
-        const response = await fetch(
-            endpoint + "/__down?bytes=0&nocache=" +
-            Math.random(),
-            { cache: "no-store", signal }
+        const response = await request(
+            `${SERVER}/__down?bytes=0&t=${Date.now()}-${i}`
         );
 
-        if (!response.ok) throw new Error("Ping request failed");
+        if (!response.ok) {
+            throw new Error("Ping request failed");
+        }
 
         await response.arrayBuffer();
 
-        times.push(performance.now() - start);
-
-        progress(
-            "ping",
-            ((i + 1) / 8) * 100,
-            (i + 1) + "/8"
-        );
-
-        await sleep(120);
+        samples.push(performance.now() - start);
     }
 
-    const average = times.reduce((a,b) => a+b,0) / times.length;
+    const average =
+        samples.reduce((a, b) => a + b, 0) / samples.length;
 
-    const differences = times.slice(1).map(
-        (v,i) => Math.abs(v - times[i])
-    );
+    const differences = [];
 
-    const jitter = differences.length
-        ? differences.reduce((a,b) => a+b,0) / differences.length
-        : 0;
+    for (let i = 1; i < samples.length; i++) {
+        differences.push(
+            Math.abs(samples[i] - samples[i - 1])
+        );
+    }
 
-    return {
-        ping: average,
-        jitter: jitter
-    };
+    const jitter =
+        differences.reduce((a, b) => a + b, 0) /
+        differences.length;
+
+    $("ping").textContent = average.toFixed(1);
+    $("jitter").textContent = jitter.toFixed(1);
 }
 
-async function measureDownload(signal) {
-    const bytes = 5 * 1024 * 1024;
+async function measureDownload() {
+
+    const bytes = 5000000;
 
     const start = performance.now();
 
-    const response = await fetch(
-        endpoint + "/__down?bytes=" + bytes +
-        "&nocache=" + Math.random(),
-        { cache: "no-store", signal }
+    const response = await request(
+        `${SERVER}/__down?bytes=${bytes}&t=${Date.now()}`
     );
 
-    if (!response.ok) throw new Error("Download failed");
+    if (!response.ok) {
+        throw new Error("Download request failed");
+    }
 
     const data = await response.arrayBuffer();
 
-    const seconds = (performance.now() - start) / 1000;
+    const elapsed = performance.now() - start;
 
-    return (data.byteLength * 8 / seconds) / 1000000;
+    if (data.byteLength === 0) {
+        throw new Error("Empty download response");
+    }
+
+    const speed = speedMbps(data.byteLength, elapsed);
+
+    downloadRate = speed;
+
+    $("download").textContent = speed.toFixed(2);
+
+    setSpeed(speed);
+
+    return speed;
 }
 
-async function measureUpload(signal) {
-    const bytes = 1024 * 1024;
-    const data = new Uint8Array(bytes);
+async function measureUpload() {
 
-    crypto.getRandomValues(data);
+    const bytes = 2000000;
+
+    const data = new Uint8Array(bytes);
+    data.fill(1);
 
     const start = performance.now();
 
-    const response = await fetch(
-        endpoint + "/__up?nocache=" + Math.random(),
+    const response = await request(
+        `${SERVER}/__up?bytes=${bytes}&t=${Date.now()}`,
         {
             method: "POST",
-            body: data,
-            signal
-        }
+            headers: {
+                "Content-Type": "application/octet-stream"
+            },
+            body: data
+        },
+        30000
     );
 
-    if (!response.ok) throw new Error("Upload failed");
+    if (!response.ok) {
+        throw new Error(
+            "Upload failed: HTTP " + response.status
+        );
+    }
 
     await response.arrayBuffer();
 
-    const seconds = (performance.now() - start) / 1000;
+    const elapsed = performance.now() - start;
 
-    return (bytes * 8 / seconds) / 1000000;
+    const speed = speedMbps(bytes, elapsed);
+
+    uploadRate = speed;
+
+    $("upload").textContent = speed.toFixed(2);
+
+    setSpeed(speed);
+
+    return speed;
 }
 
-async function startTest() {
+async function runTest() {
 
-    if (running) return;
+    const button = $("runBtn");
 
-    running = true;
-    controller = new AbortController();
+    button.disabled = true;
+    button.textContent = "TESTING...";
 
-    const signal = controller.signal;
+    $("error").textContent = "";
 
-    $("startBtn").disabled = true;
-    $("startBtn").textContent = "TESTING...";
-    $("status").textContent = "● ANALYZING";
+    $("ping").textContent = "--";
+    $("jitter").textContent = "--";
+    $("download").textContent = "--";
+    $("upload").textContent = "--";
 
-    $("log").innerHTML = "";
-    log("Initializing network diagnostics...");
+    downloadRate = null;
+    uploadRate = null;
 
-    ["ping","jitter","download","upload"].forEach(id => {
-        $(id).textContent = "--";
-    });
+    setSpeed(null);
+    progress(0);
 
-    ["ping","down","up"].forEach(id => {
-        progress(id,0,"Waiting");
-    });
+    let errors = [];
 
     try {
-        // PING AND PONG
 
-        displayMain("...", "ms", "PING / PONG");
+        updateStatus("TESTING PING");
+        setPhase("PING");
 
-        log("Sending ping requests...");
-
-        const latency = await measurePing(signal);
-
-        $("ping").textContent = latency.ping.toFixed(1);
-        $("jitter").textContent = latency.jitter.toFixed(1);
-
-        log("Pong received! Average latency calculated.");
-
-        // DOWNLOAD
-
-        displayMain("...", "Mbps", "DOWNLOAD");
-
-        log("Measuring download performance...");
-
-        const down = await measureDownload(signal);
-
-        $("download").textContent = down.toFixed(2);
-
-        progress("down",100,"Completed");
-
-        displayMain(down.toFixed(2),"Mbps","DOWNLOAD");
-
-        log("Download test completed.");
-
-        // UPLOAD
-
-        displayMain("...", "Mbps", "UPLOAD");
-
-        log("Measuring upload performance...");
-
-        const up = await measureUpload(signal);
-
-        $("upload").textContent = up.toFixed(2);
-
-        progress("up",100,"Completed");
-
-        displayMain(up.toFixed(2),"Mbps","UPLOAD");
-
-        log("Upload test completed successfully.");
-
-        $("status").textContent = "● COMPLETED";
-
-        log("All tests completed.");
-
-    } catch(error) {
-
-        if (error.name === "AbortError") {
-            log("Test stopped.");
-        } else {
-            log("Error: " + error.message);
-            $("status").textContent = "● TEST ERROR";
+        try {
+            await measurePing();
+        } catch (e) {
+            errors.push("Ping: " + e.message);
         }
+
+        progress(25);
+
+        updateStatus("TESTING DOWNLOAD");
+        setPhase("DOWNLOAD");
+
+        try {
+            await measureDownload();
+        } catch (e) {
+            errors.push("Download: " + e.message);
+        }
+
+        progress(65);
+
+        updateStatus("TESTING UPLOAD");
+        setPhase("UPLOAD");
+
+        try {
+            await measureUpload();
+        } catch (e) {
+            errors.push("Upload: " + e.message);
+        }
+
+        progress(100);
+
+        if (downloadRate !== null && uploadRate !== null) {
+
+            showAverageSpeed();
+
+        } else if (downloadRate !== null) {
+
+            setSpeed(downloadRate);
+            setPhase("DOWNLOAD ONLY");
+
+        } else if (uploadRate !== null) {
+
+            setSpeed(uploadRate);
+            setPhase("UPLOAD ONLY");
+
+        } else {
+
+            setSpeed(null);
+            setPhase("ERROR");
+
+        }
+
+        if (errors.length > 0) {
+
+            updateStatus("PARTIAL ERROR");
+
+            $("error").textContent = errors.join(" | ");
+
+        } else {
+
+            updateStatus("TEST COMPLETE");
+            setPhase("AVERAGE SPEED");
+
+        }
+
+    } catch (e) {
+
+        updateStatus("TEST ERROR");
+
+        $("error").textContent = e.message;
+
+        setPhase("ERROR");
 
     } finally {
 
-        running = false;
-        controller = null;
+        button.disabled = false;
+        button.textContent = "RUN TEST AGAIN";
 
-        $("startBtn").disabled = false;
-        $("startBtn").textContent = "RUN TEST AGAIN";
     }
 }
 
-// Clicking the button again is not needed to stop.
-// Use this function from the browser console if necessary.
-function stopTest() {
-    if (controller) controller.abort();
-}
 </script>
 
 </body>
